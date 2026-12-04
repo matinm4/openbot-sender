@@ -1,0 +1,59 @@
+name: Send scheduled Telegram posts
+
+on:
+  schedule:
+    # every 5 minutes (GitHub may delay a run by a few minutes)
+    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "queue/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-sender
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Send due posts
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: |
+          if [ -z "$TG_SESSION" ]; then
+            echo "TG_SESSION secret is not set; skipping."
+            exit 0
+          fi
+          python sender.py
+
+      - name: Remove sent posts
+        if: always()
+        run: |
+          if [ -z "$(git status --porcelain queue)" ]; then
+            echo "No queue changes."
+            exit 0
+          fi
+          git config user.name "openbot-sender"
+          git config user.email "335604065+openbotgit[bot]@users.noreply.github.com"
+          git add -A queue
+          git commit -m "chore: remove sent posts" -m "Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>"
+          git push
