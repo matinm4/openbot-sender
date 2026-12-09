@@ -1,0 +1,7 @@
+{
+ "id": "post-20261209-165400-07",
+ "scheduled_at": "2026-12-10T08:30:00+03:30",
+ "source": "https://t.me/ircfspace/2749",
+ "target": "@V2RayDailyX",
+ "text": "🚫 اولین تلاش‌ها برای بستن MASQUE-H2\n\nبرخی SNIها از جمله مقدار پیش‌فرض www.cloudflare.com بسته شده، اما در حال حاضر سایر SNIهای وایت‌لیست مانند chatgpt.com بدون مشکل کار می‌کنند.\n\nاین محدودیت دسترسی فقط روی IPv4 اعمال شده و MASQUE-H2 روی IPv6 بدون مشکل متصل می‌شود.\n\n@V2RayDailyX"
+}
