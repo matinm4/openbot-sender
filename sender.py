@@ -41,6 +41,7 @@ from pathlib import Path
 
 from telethon import TelegramClient, errors
 from telethon.sessions import StringSession
+from telethon.tl import types
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -99,7 +100,13 @@ async def fetch_message(client, link):
 
 
 def has_media(msg):
-    return bool(msg.photo or msg.document)
+    # A text post with a link carries MessageMediaWebPage, which is NOT a file;
+    # Telethon still exposes the preview as msg.photo/msg.document, so check the
+    # media type itself instead of trusting those shortcuts.
+    return isinstance(
+        getattr(msg, "media", None),
+        (types.MessageMediaPhoto, types.MessageMediaDocument),
+    )
 
 
 async def album_files(client, msg, link):
