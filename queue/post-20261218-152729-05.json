@@ -1,0 +1,7 @@
+{
+ "id": "post-20261218-152729-05",
+ "scheduled_at": "2026-12-19T10:12:00+03:30",
+ "source": "https://t.me/yebekhe/4734",
+ "target": "@TunnelFlow",
+ "text": "🚀 آپدیت جدید CoreForge بعد از نسخهٔ 1.0 (بیلد 195)\n\nDNSForge\n• سرورهای جدید StormDNS، MasterDnsVPN و Soar در آلمان، سوئیس و فرانسه\n• Resolver Scanner حالا در پس‌زمینه ادامه می‌ده و نتایج ذخیره می‌شن\n• با LAN Sharing روشن دیگه بلافاصله Disconnect نمی‌شه\n• کرش SlipNet Resolver Scan برطرف شد\n\nWARP و MASQUE 🛠\n• MASQUE Repair اگه WARP/MASQUE بلاک باشه، خودش Endpoint و Name سالم پیدا می‌کنه، با Undo\n\nPsiphon 🛡\n• Bypass Apple Services پشت Psiphon برای App Store، iCloud و Push کار می‌کنه\n• سرورهای Dead رو همون لحظهٔ اتصال جایگزین می‌کنه\n\nپروتکل‌ها\n• VLESS با mlkem + Vision بدون TLS حالا وصل می‌شه\n• Tailscale روی شبکه‌هایی که UDP مستقیم بلاکه بهتر کار می‌کنه\n\nتست و مانیتورینگ ⚡\n• ForgePing علاوه بر پاسخ سرور، عبور واقعی دیتا رو هم چک می‌کنه\n• Exit Details نمایش Map، Exit IP و Location، همراه بررسی IPv6 و DNS Leak\n\n@TunnelFlow"
+}
